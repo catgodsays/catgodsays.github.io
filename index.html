@@ -59,8 +59,13 @@ main > * , .hero { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; } .hero { 
   .logo img { width: 230px; }
   .pitch { font-size: 18px; margin-top: 18px; }
   .cta { justify-content: center; flex-direction: column; gap: 10px; margin-top: 22px; }
-  .hero { right: auto; left: round(50vw - 320px, 1px); bottom: calc(-76px * var(--s)); animation: none; }
-  .launch { position: relative; z-index: 1; background: rgb(243 234 214 / .92); padding: 4px 10px; border-radius: 10px; }
+  /* 휴대폰: 실제 사파리는 주소창·도구 막대만큼 보이는 높이가 짧다 → 섬을 화면 아래에 고정하지 않고, 버튼 아래 24px 뒤에 이어 붙여 스크롤로 본다 */
+  html, body { height: auto; overflow-x: hidden; overflow-y: auto; }
+  body { display: flex; flex-direction: column; }
+  .top { position: absolute; }
+  main { order: 1; height: auto; min-height: 0; }
+  .hero { order: 2; position: relative; right: auto; left: auto; bottom: auto; flex: none; margin: 24px 0 0 round(50vw - 320px, 1px); animation: none; }
+  .foot { order: 3; position: relative; bottom: auto; margin: 0; padding: 14px 12px max(18px, env(safe-area-inset-bottom)); }
   main { padding-top: 80px; } .logo img { width: 200px; } .pitch { margin-top: 12px; } .cta { margin-top: 16px; }
   .foot { left: 0; right: 0; justify-content: center; bottom: 10px; gap: 12px; }
   .foot a, .foot button { background: rgb(243 234 214 / .9); padding: 4px 8px; border-radius: 8px; }
