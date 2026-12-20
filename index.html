@@ -42,7 +42,9 @@ main { position: relative; z-index: 2; height: 100svh; display: flex; flex-direc
 .launch { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--sub); }
 .launch svg { width: 15px; height: 15px; }
 
-.foot { position: fixed; left: 28px; bottom: 16px; z-index: 3; display: flex; gap: 18px; flex-wrap: wrap; }
+.foot { position: fixed; left: 28px; bottom: 16px; z-index: 3; display: flex; gap: 6px 18px; flex-wrap: wrap;
+  /* PC: 링크 줄이 섬 그림(왼쪽 끝 = 화면 너비 − 272×배율) 왼쪽에서 줄바꿈되게 */
+  max-width: max(220px, calc(100vw - 272px * var(--s) - 52px)); }
 .foot a, .foot button { font: inherit; font-size: 12px; color: var(--sub); text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
 .foot a:hover, .foot button:hover { color: var(--ink); text-decoration: underline; }
 
@@ -67,7 +69,7 @@ main > * , .hero { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; } .hero { 
   .hero { order: 2; position: relative; right: auto; left: auto; bottom: auto; flex: none; margin: 24px 0 0 round(50vw - 320px, 1px); animation: none; }
   .foot { order: 3; position: relative; bottom: auto; margin: 0; padding: 14px 12px max(18px, env(safe-area-inset-bottom)); }
   main { padding-top: 80px; } .logo img { width: 200px; } .pitch { margin-top: 12px; } .cta { margin-top: 16px; }
-  .foot { left: 0; right: 0; justify-content: center; bottom: 10px; gap: 12px; }
+  .foot { left: 0; right: 0; justify-content: center; bottom: 10px; gap: 12px; max-width: none; }
   .foot a, .foot button { background: rgb(243 234 214 / .9); padding: 4px 8px; border-radius: 8px; }
 }
 </style>
